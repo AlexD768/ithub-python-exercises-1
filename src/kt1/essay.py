@@ -20,7 +20,7 @@ def capitalize_title(title: str) -> str:
     :return: str - форматированное название, каждое слово с заглавной буквы.
     """
 
-    return title
+    return title.title()
 
 
 def check_sentence_ending(sentence: str) -> bool:
@@ -33,7 +33,7 @@ def check_sentence_ending(sentence: str) -> bool:
     :return: bool - True если пунктуация корректная, иначе False.
     """
 
-    return False
+    return sentence.endswith(".")
 
 
 def clean_up_spacing(sentence: str) -> str:
@@ -46,7 +46,7 @@ def clean_up_spacing(sentence: str) -> str:
     :return: str - предложение, очищенное от пробелов в начале и конце.
     """
 
-    return sentence
+    return sentence.strip()
 
 
 def replace_word_choice(sentence: str, old_word: str, new_word: str) -> str:
@@ -61,4 +61,6 @@ def replace_word_choice(sentence: str, old_word: str, new_word: str) -> str:
     :return: str - новое, преобразованное предложение.
     """
 
-    return sentence
+    import re
+
+    return re.sub(r"\b" + re.escape(old_word) + r"\b", new_word, sentence)

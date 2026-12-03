@@ -29,4 +29,14 @@ def is_valid(isbn: str) -> bool:
     :return: bool - логическое значение корректности.
     """
 
-    return True
+    digits = isbn.replace("-", "")
+    if len(digits) != 10 or not digits[:9].isascii() or not digits[:9].isdigit():
+        return False
+    if digits[-1] == "X":
+        check_digit = 10
+    elif digits[-1].isascii() and digits[-1].isdigit():
+        check_digit = int(digits[-1])
+    else:
+        return False
+    values = [int(digit) for digit in digits[:9]] + [check_digit]
+    return sum(value * weight for value, weight in zip(values, range(10, 0, -1))) % 11 == 0

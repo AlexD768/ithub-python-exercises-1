@@ -22,7 +22,15 @@ def decode(encoded_string: str) -> str:
     :return: str - восстановленная строка.
     """
 
-    return encoded_string
+    decoded = []
+    count = ""
+    for character in encoded_string:
+        if character.isdigit():
+            count += character
+        else:
+            decoded.append(character * int(count) if count else character)
+            count = ""
+    return "".join(decoded)
 
 
 def encode(initial_string: str) -> str:
@@ -32,4 +40,15 @@ def encode(initial_string: str) -> str:
     :return: str - сжатая алгоритмом RLE строка.
     """
 
-    return initial_string
+    if not initial_string:
+        return ""
+    encoded = []
+    count = 1
+    for previous, current in zip(initial_string, initial_string[1:]):
+        if current == previous:
+            count += 1
+        else:
+            encoded.append((str(count) if count > 1 else "") + previous)
+            count = 1
+    encoded.append((str(count) if count > 1 else "") + initial_string[-1])
+    return "".join(encoded)

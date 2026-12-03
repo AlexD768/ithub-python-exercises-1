@@ -18,7 +18,7 @@ def round_scores(student_scores: list[float | int]) -> list[int]:
     :return: list[int] - новый список округленных оценок.
     """
 
-    return []
+    return [round(score) for score in student_scores]
 
 
 def above_threshold(student_scores: list[int], threshold: int) -> list[int]:
@@ -34,7 +34,7 @@ def above_threshold(student_scores: list[int], threshold: int) -> list[int]:
     :return: list[int] - новый список с баллами не ниже порогового.
     """
 
-    return []
+    return [score for score in student_scores if score >= threshold]
 
 
 def letter_grades(highest: int) -> list[int]:
@@ -68,7 +68,8 @@ def letter_grades(highest: int) -> list[int]:
     :return: list - наименьшие баллы, с которых начинаются тройка, четверка и пятёрка.
     """
 
-    return []
+    interval = (highest - 40) // 4
+    return [41 + interval * step for step in (1, 2, 3)]
 
 
 def student_ranking(student_scores: list[int], student_names: list[str]) -> list[str]:
@@ -88,4 +89,7 @@ def student_ranking(student_scores: list[int], student_names: list[str]) -> list
     :return: list[str] - список строк в формате "<rank>. <student name>: <score>".
     """
 
-    return []
+    return [
+        f"{rank}. {name}: {score}"
+        for rank, (score, name) in enumerate(zip(student_scores, student_names), start=1)
+    ]

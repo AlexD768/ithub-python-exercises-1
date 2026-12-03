@@ -36,4 +36,18 @@ def get_good_coordinates(matrix: Matrix) -> list[Coordinate]:
     :return: list[Coordinate] - перечень подходящих координат.
     """
 
-    return [Coordinate(row=0, column=0)]
+    if not matrix:
+        return []
+    column_count = len(matrix[0])
+    if any(len(row) != column_count for row in matrix):
+        raise ValueError("irregular matrix")
+    if column_count == 0:
+        return []
+
+    column_minimums = [min(row[column] for row in matrix) for column in range(column_count)]
+    return [
+        Coordinate(row=row_index + 1, column=column_index + 1)
+        for row_index, row in enumerate(matrix)
+        for column_index, height in enumerate(row)
+        if height == max(row) and height == column_minimums[column_index]
+    ]

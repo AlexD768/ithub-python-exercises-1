@@ -28,4 +28,6 @@ def distance(string_1: str, string_2: str) -> int:
     :throws: ValueError - при несовпадении длин последовательностей.
     """
 
-    return 0
+    if len(string_1) != len(string_2):
+        raise ValueError("Strings must be of equal length.")
+    return sum(first != second for first, second in zip(string_1, string_2))

@@ -21,4 +21,8 @@ def abbreviate(phrase: str) -> str:
     :return: str - аббревиатура.
     """
 
-    return ""
+    words = [word for word in phrase.replace("-", " ").split()]
+    return "".join(
+        next((character.upper() for character in word if character.isalnum()), "")
+        for word in words
+    )
